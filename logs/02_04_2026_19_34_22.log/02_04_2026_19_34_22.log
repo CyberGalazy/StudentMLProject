@@ -1,0 +1,8 @@
+[2026-02-04 19:34:23,383] 29 root - INFO - Entered the data ingestion method or component
+[2026-02-04 19:34:23,385] 32 root - INFO - Read the dataset as dataframe
+[2026-02-04 19:34:23,387] 40 root - INFO - Train test split initiated
+[2026-02-04 19:34:23,390] 46 root - INFO - Ingestion of the data is completed
+[2026-02-04 19:34:23,406] 61 root - INFO - Reading train and test data completed
+[2026-02-04 19:34:23,406] 62 root - INFO - Obtaining preprocessing object
+[2026-02-04 19:34:23,406] 42 root - INFO - Categorical columns: ['gender', 'race_ethnicity', 'parental_level_of_education', 'lunch', 'test_preparation_course'] Scaling is Completed
+[2026-02-04 19:34:23,408] 43 root - INFO - Numerical columns: ['writing_score', 'reading_score'] Scaling is Completed

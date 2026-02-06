@@ -1,0 +1,4 @@
+[2026-02-04 19:29:08,340] 29 root - INFO - Entered the data ingestion method or component
+[2026-02-04 19:29:08,342] 32 root - INFO - Read the dataset as dataframe
+[2026-02-04 19:29:08,345] 40 root - INFO - Train test split initiated
+[2026-02-04 19:29:08,348] 46 root - INFO - Ingestion of the data is completed

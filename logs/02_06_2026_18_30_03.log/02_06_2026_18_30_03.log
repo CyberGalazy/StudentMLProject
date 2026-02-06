@@ -1,0 +1,17 @@
+[2026-02-06 18:30:05,558] 97 werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.20:8000
+[2026-02-06 18:30:05,558] 97 werkzeug - INFO - [33mPress CTRL+C to quit[0m
+[2026-02-06 18:30:19,751] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:30:19] "GET / HTTP/1.1" 200 -
+[2026-02-06 18:30:19,861] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:30:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-02-06 18:30:25,381] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:30:25] "GET /predictdata HTTP/1.1" 200 -
+[2026-02-06 18:32:15,363] 97 werkzeug - INFO - 127.0.0.1 - - [06/Feb/2026 18:32:15] "GET / HTTP/1.1" 200 -
+[2026-02-06 18:32:15,487] 97 werkzeug - INFO - 127.0.0.1 - - [06/Feb/2026 18:32:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-02-06 18:32:17,586] 97 werkzeug - INFO - 127.0.0.1 - - [06/Feb/2026 18:32:17] "GET /predictdata HTTP/1.1" 200 -
+[2026-02-06 18:33:34,543] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:33:34] "GET / HTTP/1.1" 200 -
+[2026-02-06 18:33:34,634] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:33:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-02-06 18:33:35,441] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:33:35] "GET / HTTP/1.1" 200 -
+[2026-02-06 18:33:36,350] 97 werkzeug - INFO - 192.168.1.20 - - [06/Feb/2026 18:33:36] "GET / HTTP/1.1" 200 -
+[2026-02-06 18:33:38,157] 97 werkzeug - INFO - 127.0.0.1 - - [06/Feb/2026 18:33:38] "GET / HTTP/1.1" 200 -
+[2026-02-06 18:33:40,012] 97 werkzeug - INFO - 127.0.0.1 - - [06/Feb/2026 18:33:40] "GET /predictdata HTTP/1.1" 200 -

@@ -1,0 +1,15 @@
+[2026-02-06 17:53:38,797] 28 root - INFO - Entered the data ingestion method or component
+[2026-02-06 17:53:38,799] 31 root - INFO - Read the dataset as dataframe
+[2026-02-06 17:53:38,802] 39 root - INFO - Train test split initiated
+[2026-02-06 17:53:38,805] 45 root - INFO - Ingestion of the data is completed
+[2026-02-06 17:53:38,821] 61 root - INFO - Reading train and test data completed
+[2026-02-06 17:53:38,821] 62 root - INFO - Obtaining preprocessing object
+[2026-02-06 17:53:38,821] 42 root - INFO - Categorical columns: ['gender', 'race_ethnicity', 'parental_level_of_education', 'lunch', 'test_preparation_course'] Scaling is Completed
+[2026-02-06 17:53:38,823] 43 root - INFO - Numerical columns: ['writing_score', 'reading_score'] Scaling is Completed
+[2026-02-06 17:53:38,823] 74 root - INFO - Applying preprocessing object on training dataframe and testing dataframe.
+[2026-02-06 17:53:38,831] 82 root - INFO - Saved preprocessing object
+[2026-02-06 17:53:38,832] 26 root - INFO - Object saved to artifacts\preprocessor.pkl
+[2026-02-06 17:53:38,832] 27 root - INFO - Splitting training and test input data
+[2026-02-06 17:53:43,397] 44 root - WARNING - GridSearchCV failed for CatBoosting Regressor, using default parameters
+[2026-02-06 17:53:48,963] 90 root - INFO - Best found model on both training and testing dataset
+[2026-02-06 17:53:48,963] 26 root - INFO - Object saved to artifacts\model.pkl

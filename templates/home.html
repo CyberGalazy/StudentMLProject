@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Student Performance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+        }
+
+        .back-link:before {
+            content: "← ";
+            margin-right: 5px;
+        }
+
+        form {
+            display: grid;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+        }
+
+        label:before {
+            content: "📋";
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        .form-group:nth-child(1) label:before { content: "👤"; }
+        .form-group:nth-child(2) label:before { content: "🌍"; }
+        .form-group:nth-child(3) label:before { content: "🎓"; }
+        .form-group:nth-child(4) label:before { content: "🍽️"; }
+        .form-group:nth-child(5) label:before { content: "📚"; }
+        .form-group:nth-child(6) label:before { content: "✍️"; }
+        .form-group:nth-child(7) label:before { content: "📖"; }
+
+        select, input[type="number"] {
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+            color: #333;
+            font-family: inherit;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select:hover, input[type="number"]:hover {
+            border-color: #667eea;
+        }
+
+        select option {
+            padding: 10px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .result-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .result-value {
+            color: #667eea;
+            font-size: 3em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .result-unit {
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .score-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .required-indicator {
+            color: #e74c3c;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="back-link">Back to Home</a>
+        
+        <div class="header">
+            <h1>🎯 Predict Math Score</h1>
+            <p>Fill in the details below to get your prediction</p>
+        </div>
+
+        <form action="{{ url_for('predict_datapoint') }}" method="post" id="predictionForm">
+            <div class="form-group">
+                <label>Gender <span class="required-indicator">*</span></label>
+                <select name="gender" required>
+                    <option value="" disabled selected>Select your Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Race or Ethnicity <span class="required-indicator">*</span></label>
+                <select name="race_ethnicity" required>
+                    <option value="" disabled selected>Select Ethnicity</option>
+                    <option value="group A">Group A</option>
+                    <option value="group B">Group B</option>
+                    <option value="group C">Group C</option>
+                    <option value="group D">Group D</option>
+                    <option value="group E">Group E</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Parental Level of Education <span class="required-indicator">*</span></label>
+                <select name="parental_level_of_education" required>
+                    <option value="" disabled selected>Select Parent Education</option>
+                    <option value="associate's degree">Associate's Degree</option>
+                    <option value="bachelor's degree">Bachelor's Degree</option>
+                    <option value="high school">High School</option>
+                    <option value="master's degree">Master's Degree</option>
+                    <option value="some college">Some College</option>
+                    <option value="some high school">Some High School</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Lunch Type <span class="required-indicator">*</span></label>
+                <select name="lunch" required>
+                    <option value="" disabled selected>Select Lunch Type</option>
+                    <option value="free/reduced">Free/Reduced</option>
+                    <option value="standard">Standard</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Test Preparation Course <span class="required-indicator">*</span></label>
+                <select name="test_preparation_course" required>
+                    <option value="" disabled selected>Select Test Course</option>
+                    <option value="none">None</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Writing Score <span class="required-indicator">*</span></label>
+                    <input type="number" name="writing_score" placeholder="0-100" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Reading Score <span class="required-indicator">*</span></label>
+                    <input type="number" name="reading_score" placeholder="0-100" min="0" max="100" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                🚀 Predict Math Score
+            </button>
+        </form>
+
+        {% if error %}
+        <div class="result-container show" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+            <div class="result-label" style="color: white;">Error</div>
+            <div class="result-value" style="color: white; font-size: 1.5em;">{{ error }}</div>
+        </div>
+        {% elif results %}
+        <div class="result-container show">
+            <div class="result-label">Predicted Math Score</div>
+            <div class="result-value">{{ "%.2f"|format(results) }}</div>
+            <div class="result-unit">out of 100</div>
+            <div class="score-info">
+                <strong>📊 Score Analysis:</strong><br>
+                {% if results >= 80 %}
+                    Excellent performance! 🎉
+                {% elif results >= 70 %}
+                    Good performance! 👍
+                {% elif results >= 60 %}
+                    Average performance. Keep improving! 📈
+                {% else %}
+                    Room for improvement. Keep studying! 💪
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Show result container with animation if results exist
+        {% if results %}
+        setTimeout(() => {
+            document.querySelector('.result-container').classList.add('show');
+        }, 100);
+        {% endif %}
+
+        // Form validation
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            const inputs = this.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                const value = parseFloat(input.value);
+                if (value < 0 || value > 100) {
+                    e.preventDefault();
+                    alert('Scores must be between 0 and 100');
+                    input.focus();
+                    return false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
